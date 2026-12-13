@@ -1,5 +1,5 @@
-// Peter entry pass 2: late-flow sniper. Wait 10+ slots, require +0.2 SOL net flow in last 5 slots,
-// exit fast (TP 15%, SL 12%, max hold 10). Dev replay: +0.0082 SOL, 25 mints, DD 0.2%.
+// Peter entry pass 3: late-flow sniper, tighter. Wait 12+ slots, require +0.25 SOL net flow in last 5,
+// exit TP 14%, SL 10%, max hold 9 — cut losers sooner, keep 20+ coin breadth.
 // Launch sniper with a rug filter, for agent-fun/replay/v2 (pump.fun bonding curves).
 //
 // Every coin is watched from its CreateEvent. In its first slots (age <= maxAge) the bot reads the
@@ -95,7 +95,7 @@ export interface Params {
 }
 
 export const DEFAULT_PARAMS: Params = {
-  minAge: 10,
+  minAge: 12,
   maxAge: 200,
   stakeLamports: 100_000_000,
   minBuyLamports: 5_000_000,
@@ -116,18 +116,18 @@ export const DEFAULT_PARAMS: Params = {
   minRunupBps: 0,
   maxRunupBps: 1_000_000,
   flowWindow: 5,
-  minFlowLamports: 200_000_000,
+  minFlowLamports: 250_000_000,
   minRecentBuyers: 0,
   skipDevSold: true,
   buySlippageBps: 10_000,
   tp1Bps: 1_000_000,
   tp1PartBps: 5_000,
   slAfterTp1Bps: 0,
-  tpBps: 1_500,
-  slBps: 1_200,
+  tpBps: 1_400,
+  slBps: 1_000,
   trailArmBps: 1_000_000,
   trailBps: 1_000,
-  maxHold: 10,
+  maxHold: 9,
   exitOnDevSell: true,
   staleSlots: 1_000_000,
   exitFlowLamports: 1_000_000_000_000,
