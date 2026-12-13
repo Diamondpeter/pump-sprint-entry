@@ -7,9 +7,7 @@
 // has not sold. Exits are mechanical and fast: take profit, stop loss,
 // max hold, or the dev selling — whichever comes first. Small fixed stake,
 // many coins, no averaging down, never re-buy a coin we already traded.
-
 import type { Batch, BotState, OrderInput } from './vendor/agentfun-bot.ts';
-
 export interface Params {
   minAge: number; // slots after creation before a coin is eligible
   maxAge: number; // slots after creation after which we stop chasing
